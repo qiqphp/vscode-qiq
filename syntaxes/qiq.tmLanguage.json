@@ -1,0 +1,121 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Qiq",
+  "scopeName": "text.html.qiq",
+  "patterns": [
+    { "include": "#qiq-escaped-braces" },
+    { "include": "#qiq-tag" },
+    { "include": "#php-tag" },
+    { "include": "text.html.derivative" }
+  ],
+  "repository": {
+    "qiq-escaped-braces": {
+      "patterns": [
+        {
+          "match": "\\{\\\\\\{",
+          "name": "constant.character.escape.qiq"
+        },
+        {
+          "match": "\\}\\\\\\}",
+          "name": "constant.character.escape.qiq"
+        }
+      ]
+    },
+    "qiq-tag": {
+      "patterns": [
+        { "include": "#qiq-tag-escaped-echo" },
+        { "include": "#qiq-tag-raw-echo" },
+        { "include": "#qiq-tag-plain" }
+      ]
+    },
+    "qiq-tag-escaped-echo": {
+      "begin": "(\\{\\{)(~?)\\s*([hacuj])\\s+",
+      "beginCaptures": {
+        "1": { "name": "punctuation.section.embedded.begin.qiq" },
+        "2": { "name": "keyword.operator.whitespace-control.qiq" },
+        "3": { "name": "keyword.operator.escape-type.qiq" }
+      },
+      "end": "(~?)(\\}\\})",
+      "endCaptures": {
+        "1": { "name": "keyword.operator.whitespace-control.qiq" },
+        "2": { "name": "punctuation.section.embedded.end.qiq" }
+      },
+      "name": "meta.embedded.block.qiq",
+      "contentName": "source.php",
+      "patterns": [
+        { "include": "source.php" }
+      ]
+    },
+    "qiq-tag-raw-echo": {
+      "begin": "(\\{\\{)(~?)\\s*(=)\\s*",
+      "beginCaptures": {
+        "1": { "name": "punctuation.section.embedded.begin.qiq" },
+        "2": { "name": "keyword.operator.whitespace-control.qiq" },
+        "3": { "name": "keyword.operator.echo.qiq" }
+      },
+      "end": "(~?)(\\}\\})",
+      "endCaptures": {
+        "1": { "name": "keyword.operator.whitespace-control.qiq" },
+        "2": { "name": "punctuation.section.embedded.end.qiq" }
+      },
+      "name": "meta.embedded.line.qiq",
+      "contentName": "source.php",
+      "patterns": [
+        { "include": "source.php" }
+      ]
+    },
+    "php-tag": {
+      "patterns": [
+        {
+          "begin": "<\\?(?i:php|=)?(?![^?]*\\?>)",
+          "beginCaptures": {
+            "0": { "name": "punctuation.section.embedded.begin.php" }
+          },
+          "end": "(\\?)>",
+          "endCaptures": {
+            "0": { "name": "punctuation.section.embedded.end.php" },
+            "1": { "name": "source.php" }
+          },
+          "name": "meta.embedded.block.php",
+          "contentName": "source.php",
+          "patterns": [
+            { "include": "source.php" }
+          ]
+        },
+        {
+          "begin": "<\\?(?i:php|=)?",
+          "beginCaptures": {
+            "0": { "name": "punctuation.section.embedded.begin.php" }
+          },
+          "end": "(\\?)>",
+          "endCaptures": {
+            "0": { "name": "punctuation.section.embedded.end.php" },
+            "1": { "name": "source.php" }
+          },
+          "name": "meta.embedded.line.php",
+          "contentName": "source.php",
+          "patterns": [
+            { "include": "source.php" }
+          ]
+        }
+      ]
+    },
+    "qiq-tag-plain": {
+      "begin": "(\\{\\{)(~?)\\s*",
+      "beginCaptures": {
+        "1": { "name": "punctuation.section.embedded.begin.qiq" },
+        "2": { "name": "keyword.operator.whitespace-control.qiq" }
+      },
+      "end": "(~?)(\\}\\})",
+      "endCaptures": {
+        "1": { "name": "keyword.operator.whitespace-control.qiq" },
+        "2": { "name": "punctuation.section.embedded.end.qiq" }
+      },
+      "name": "meta.embedded.block.qiq",
+      "contentName": "source.php",
+      "patterns": [
+        { "include": "source.php" }
+      ]
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "comments": {
+    "blockComment": ["{{ /* ", " */ }}"]
+  },
+  "brackets": [
+    ["{{", "}}"],
+    ["{", "}"],
+    ["[", "]"],
+    ["(", ")"]
+  ],
+  "autoClosingPairs": [
+    { "open": "{{", "close": "}}" },
+    { "open": "{", "close": "}" },
+    { "open": "[", "close": "]" },
+    { "open": "(", "close": ")" },
+    { "open": "'", "close": "'", "notIn": ["string", "comment"] },
+    { "open": "\"", "close": "\"", "notIn": ["string", "comment"] }
+  ],
+  "surroundingPairs": [
+    ["{{", "}}"],
+    ["{", "}"],
+    ["[", "]"],
+    ["(", ")"],
+    ["'", "'"],
+    ["\"", "\""]
+  ],
+  "folding": {
+    "markers": {
+      "start": "\\{\\{\\s*(~?)\\s*(if|foreach|for|while|switch)\\b",
+      "end": "\\{\\{\\s*(~?)\\s*end(if|foreach|for|while|switch)\\b"
+    }
+  }
+}

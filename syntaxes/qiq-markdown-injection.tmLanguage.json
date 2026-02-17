@@ -1,0 +1,33 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Qiq Markdown Injection",
+  "scopeName": "markdown.qiq.codeblock",
+  "injectionSelector": "L:text.html.markdown",
+  "patterns": [
+    {
+      "include": "#qiq-fenced-code-block"
+    }
+  ],
+  "repository": {
+    "qiq-fenced-code-block": {
+      "begin": "(^|\\G)(\\s*)(`{3,})\\s*(?i:(qiq)((\\s+|:).*)?)\\s*$",
+      "beginCaptures": {
+        "3": { "name": "punctuation.definition.markdown" },
+        "4": { "name": "fenced_code.block.language.markdown" },
+        "5": { "name": "fenced_code.block.language.attributes.markdown" }
+      },
+      "end": "(^|\\G)(\\2|\\s{0,3})(\\3)\\s*$",
+      "endCaptures": {
+        "3": { "name": "punctuation.definition.markdown" }
+      },
+      "name": "markup.fenced_code.block.markdown",
+      "contentName": "meta.embedded.block.qiq",
+      "patterns": [
+        { "include": "text.html.qiq#qiq-escaped-braces" },
+        { "include": "text.html.qiq#qiq-tag" },
+        { "include": "text.html.qiq#php-tag" },
+        { "include": "text.html.basic" }
+      ]
+    }
+  }
+}

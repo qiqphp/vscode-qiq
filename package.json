@@ -1,0 +1,56 @@
+{
+  "name": "qiq-syntax",
+  "displayName": "Qiq Template Syntax",
+  "description": "Syntax highlighting for Qiq PHP template files (.qiq.php)",
+  "version": "0.1.0",
+  "license": "MIT",
+  "publisher": "qiq",
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "qiq",
+        "aliases": [
+          "Qiq",
+          "qiq"
+        ],
+        "extensions": [
+          ".qiq.php"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "qiq",
+        "scopeName": "text.html.qiq",
+        "path": "./syntaxes/qiq.tmLanguage.json",
+        "embeddedLanguages": {
+          "text.html.basic": "html",
+          "source.php": "php"
+        }
+      },
+      {
+        "scopeName": "markdown.qiq.codeblock",
+        "path": "./syntaxes/qiq-markdown-injection.tmLanguage.json",
+        "injectTo": [
+          "text.html.markdown"
+        ],
+        "embeddedLanguages": {
+          "meta.embedded.block.qiq": "qiq"
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "test": "vscode-tmgrammar-test -g syntaxes/qiq.tmLanguage.json -g test/grammars/html-derivative.tmLanguage.json -g test/grammars/html.tmLanguage.json -g test/grammars/php.tmLanguage.json 'test/*.test.qiq.php'"
+  },
+  "devDependencies": {
+    "vscode-tmgrammar-test": "^0.1.3"
+  }
+}
